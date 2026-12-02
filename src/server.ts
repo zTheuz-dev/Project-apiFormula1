@@ -14,9 +14,9 @@ interface driversParams {
 }
 
 const teams = [
-    { id: 1, name: "ferrari", base: "Working, italy " },
-    { id: 2, name: "Red Bull Racing" , base: "Working, UK" },
-    { id: 3, name: "Mercedes", base: "Working, UK" },
+    { id: 1, name: "Ferrari", base: "Maranello, Italy" },
+    { id: 2, name: "Red Bull Racing", base: "Milton Keynes, UK" },
+    { id: 3, name: "Mercedes", base: "Brackley, UK" },
 ];
 
 const drivers = [
@@ -51,6 +51,13 @@ server.get<{Params:driversParams}>(
 });
 
 
-server.listen({port:3000}),()=>{
-    console.log("Server init");
-}
+const port = Number(process.env.PORT) || 3333;
+
+// Antes o callback ficava fora da chamada de listen e nunca era executado,
+// e a porta do .env era ignorada.
+server.listen({ port }, (error) => {
+    if (error) {
+        server.log.error(error);
+        process.exit(1);
+    }
+});

@@ -1,13 +1,13 @@
 {
-  "name": "node-blue-boilerplate",
+  "name": "api-formula1",
   "version": "1.0.0",
-  "description": "",
+  "description": "API de equipes e pilotos de Fórmula 1 com Fastify e TypeScript",
   "main": "index.js",
   "scripts": {
     "dist": "tsup src",
     "start:dev": "tsx --env-file=.env src/server.ts",
     "start:watch": "tsx watch --env-file=.env  src/server.ts",
-    "start:dist": "npm run dist && node dist/src/index.js"
+    "start:dist": "npm run dist && node --env-file=.env dist/server.js"
   },
   "keywords": [],
   "author": "",
